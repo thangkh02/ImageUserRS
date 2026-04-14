@@ -1,184 +1,115 @@
-# [SDM2024] [PixelRec: An Image Dataset for Benchmarking Recommender Systems with Raw Pixels](https://arxiv.org/pdf/2309.06789.pdf)
+# PixelRec
 
-<a href="https://arxiv.org/pdf/2309.06789.pdf" alt="paper"><img src="https://img.shields.io/badge/ArXiv-2309.06789-FAA41F.svg?style=flat" /></a>
-<a href="https://github.com/westlake-repl/PixelRec/blob/main/doc/pre.pdf" alt="slides"><img src="https://img.shields.io/badge/Slides-SDM2024-yellow" /></a>
-<a href="https://medium.com/@lifengyi_6964/pixelrec-a-large-scale-multimodal-recommendation-dataset-under-short-video-scenario-b5e4113ee4ea" alt="blog"><img src="https://img.shields.io/badge/Blog-English-blue" /></a> 
-<a href="https://zhuanlan.zhihu.com/p/684805058" alt="博客"><img src="https://img.shields.io/badge/%E5%8D%9A%E5%AE%A2-%E4%B8%AD%E6%96%87-purple" /></a> 
+Implementation workspace for training and benchmarking recommendation models on raw image signals.
 
-![Multi-Modal](https://img.shields.io/badge/Task-Multi--Modal-red) 
-![Foundation-Model](https://img.shields.io/badge/Task-Foundation_Model-red) 
-![Recommendation](https://img.shields.io/badge/Task-Recommendation-red) 
+## 1. Project structure
 
-Quick Links: [🗃️Dataset](#Dataset) |
-[🛠️Experiments](#Experiments) |
-[👀Others](#Others) |
-[📭Citation](#Citation) |
-[💡News](#News)
-
-
-
-<!--# Note
-In this paper, we evaluate the PixelNet model based on end-to-end training of the recommendation backbone and item modality encoders, which is computationally expensive. The reason we do this is because end-to-end training shows better performance than pre-extracted multi-modal features. However, we hope that PixelRec can inspire more effective and efficient ways to exploit visual features rather than just limiting them to end-to-end training paradigms. If you can develop a very efficient method that goes beyond end-to-end training, it will be a great contribution to the community!!!-->
-
-# Dataset
-
-### Overview
-
-<div align=center><img src="https://github.com/westlake-repl/PixelRec/blob/main/dataset/overview.png"/></div>
-
-### Download Link 
-[**Interaction**](https://drive.google.com/drive/folders/1vR1lgQUZCy1cuhzPkM2q7AsdYRP43feQ?usp=drive_link) It contains the interaction of  **Pixel200K**, **Pixel1M**, **Pixel8M** and **PixelRec**, see `dataset/statistics` for detailed statistics. 
-
-[**Item Infomation**](https://drive.google.com/drive/folders/1rXBM-zi5sSdLHNshXWtGgVReWLuYNgDB?usp=drive_link)  It contains the item description/attributes of  **Pixel200K**, **Pixel1M**, **Pixel8M** and **PixelRec**, see `dataset` for its detailed descriptions. 
-
-[**Cover**](https://drive.google.com/file/d/17V70KN6UOAdphNEc0wXlocFwgmI7hVOo/view?usp=drive_link)  It includes all the images in **PixelRec**,  a total of 408,374 covers. 
-
-[**Extracted Features**](https://drive.google.com/drive/folders/1ahUB5fwaBU-6RS2hjtEdBjoWw-Z4r6pk?usp=drive_link), currently including [text feature vectors](https://drive.google.com/file/d/1t1ZknzSY-8KxhhfTWMORh66BOdV7qmCj/view?usp=drive_link) and [image feature vectors](https://drive.google.com/file/d/12VW6o5AToMFWLbSILi5_c6tlSXS43qm6/view?usp=drive_link).
-
-A sampled dataset PixelRec50K was provided to help quickly understand the data contained in PixelRec. This data includes 989,494 interactions from 50,000 users with 82,865 items. The interaction data, item attributes, and covers can be downloaded [here](https://drive.google.com/drive/folders/1bQPgM-6yAnzcD0jKBoUUheA9LL5xnCHG?usp=drive_link). 
-
-
-
-We provide an [integrated folder](https://drive.google.com/file/d/1fu0tqCmmXkte5PAsyMo0DQrDS0zofTLH/view?usp=drive_link) for Pixel200K. After downloading the data file in this format, you can directly run the experiments in the paper under Pixel200K.
-
-
-
-> :warning: **Caution**: It's prohibited to privately modify the dataset and then offer secondary downloads. If you've made alterations to the dataset in your work, you are encouraged to open-source the data processing code, so others can benefit from your methods. Or notify us of your new dataset so we can put it on this Github with your paper.
-
-**Note that this is an image recommendation dataset, if you need video information, please go to our MicroLens github https://github.com/westlake-repl/MicroLens, a large-scale micro-video recommendation dataset collected from a different platform.**
-
-
-
-# Experiments
-
-## Environments
-
-```
-Pytorch==1.10.2
-cudatoolkit==11.2.1
-python==3.9.7
+```text
+.
+├── code/
+│   ├── IDNet/
+│   ├── PixelNet/
+│   ├── ViNet/
+│   ├── overall/
+│   ├── generate_lmdb.py
+│   └── main.py
+├── dataset/
+│   ├── statistics/
+│   └── LICENSE
+├── requirements.txt
+└── README.md
 ```
 
-See requirements.txt for other packages:
-```python
+## 2. Environment
+
+Recommended baseline environment:
+
+- Python 3.9.7
+- PyTorch 1.10.2
+- CUDA Toolkit 11.2.1
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
+## 3. Dataset
 
-## Run Baselines
+Download sources:
 
-To run the baselines:
+- Interaction data: <https://drive.google.com/drive/folders/1vR1lgQUZCy1cuhzPkM2q7AsdYRP43feQ?usp=drive_link>
+- Item information: <https://drive.google.com/drive/folders/1rXBM-zi5sSdLHNshXWtGgVReWLuYNgDB?usp=drive_link>
+- Cover images: <https://drive.google.com/file/d/17V70KN6UOAdphNEc0wXlocFwgmI7hVOo/view?usp=drive_link>
+- Extracted features:
+  - Text: <https://drive.google.com/file/d/1t1ZknzSY-8KxhhfTWMORh66BOdV7qmCj/view?usp=drive_link>
+  - Image: <https://drive.google.com/file/d/12VW6o5AToMFWLbSILi5_c6tlSXS43qm6/view?usp=drive_link>
+- PixelRec50K sample: <https://drive.google.com/drive/folders/1bQPgM-6yAnzcD0jKBoUUheA9LL5xnCHG?usp=drive_link>
+- Pixel200K integrated package: <https://drive.google.com/file/d/1fu0tqCmmXkte5PAsyMo0DQrDS0zofTLH/view?usp=drive_link>
 
-- Download the interaction data and images.
+Dataset overview:
 
-- Generate lmdb database from the images:
+<div align="center">
+  <img src="https://github.com/westlake-repl/PixelRec/blob/main/dataset/overview.png" alt="PixelRec dataset overview" />
+</div>
 
-```python
-cd code && python generate_lmdb.py
+## 4. Data preparation
+
+1. Download interactions and image files.
+1. Place files into your local data directory.
+1. Build LMDB from image files:
+
+```bash
+cd code
+python generate_lmdb.py
 ```
 
-- You can choose different `yaml` files to run different baselines, the `yaml` files are under folders `IDNet`, `PixelNet` ,`ViNet` and `overall`
+If your paths differ from defaults, update related path fields in:
 
-To run IDNet, for example, run `SASRec` model on one card:
+- `code/generate_lmdb.py`
+- Config files in `code/ViNet/` and `code/overall/`
 
-```python
+## 5. Run experiments
+
+From `code/`:
+
+### IDNet example (SASRec, single GPU)
+
+```bash
 python main.py --device 0 --config_file IDNet/sasrec.yaml overall/ID.yaml
 ```
 
-Change the `IDNet/sasrec.yaml` to run other IDNet baselines.
+### PixelNet example (SASRec + ViT, 4 GPUs)
 
-
-
-To run PixelNet, for example, run `SASRec` model with `ViT` encoders on four cards:
-
-```python
+```bash
 python main.py --device 0,1,2,3 --config_file PixelNet/sasrec.yaml overall/ViT.yaml
 ```
 
-Change  `PixelNet/sasrec.yaml` to run other PixelNet baselines with `ViT` as item encoder,  change  `overall/ViT.yaml` to run `sasrec` model with other image encoders.
+### ViNet example (VBPR, single GPU)
 
-
-
-To run ViNet, e.g. run `VBPR` model on one card:
-
-```python
+```bash
 python main.py --device 0 --config_file ViNet/vbpr.yaml
 ```
 
-Change  `ViNet/vbpr.yaml` to run other ViNet
+To switch models/encoders, change the corresponding YAML files under:
 
+- `code/IDNet/`
+- `code/PixelNet/`
+- `code/ViNet/`
+- `code/overall/`
 
+## 6. Hyperparameter search space
 
-Note: you may need to modify some path in files under folders `ViNet` and `overall` and file `generate_lmdb.py` , depending on where you put the downloaded data.
+- Embedding size: `[128, 512, 1024, 2048, 4096, 8192]`
+- Learning rate: `[1e-6, 5e-5, ..., 1e-3]`
+- Weight decay: `[0, 0.01, 0.1]`
+- Batch size: `[64, 128, 256, 512, 1024]`
 
+## 7. Citation
 
+If this dataset or codebase helps your research, cite:
 
-## Hyper Parameters
-
-> Hyper parameter range : 
->
-> embedding size [128, 512, 1024, 2048, 4096, 8192]
->
-> learning rate [0.000001, 0.00005, ... , 0.001]
->
-> weight decay [0, 0.01, 0.1]
->
-> batch size [64, 128, 256, 512, 1024]
-
-
-
-**Hyper-parameter details of IDNet. $\gamma$,  $\beta$ and $B$ are the learning rate, weight decay and batch size respectively.**
-
-| Method (IDNet) | Model Parameters                                             | Training Parameters                                          |
-| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| MF             | dropout prob [0]    embedding size [4096]                    | γ [0.0001]   B [512]     β [0]                               |
-| FM             | embedding size [4096]                                        | γ [0.00005]   B [64]     β [0]                               |
-| DSSM           | dnn layer number [0]    embedding size [4096]                | γ [0.0001]   B [64]     β [0]                                |
-| LightGCN       | step [2]    embedding size [256]                             | γ [0.0005]   B [1024]     β [0.01]                           |
-| SASRec         | trm layer number [2]    inner size [2]    embedding size [512] | γ [0.00005]   B [64]     β [0.1]                             |
-| BERT4Rec       | mask ratio [0.6]    trm layer number [2]    inner size  [1]    embedding size [512] | γ [0.00005]   B [64]     β [0.1]                             |
-| LightSANs      | k [3]    trm layer number [1]  embedding size [512]          | γ [0.00005]   B [512]     β [0.1]                            |
-| GRU4Rec        | dropout prob [0]    gru layer number [1]    inner size  [2]    embedding size [2048] | γ [0.0001]   B [64]     β [0.01]                             |
-| NextItNet      | block number [3]    embedding size [1024]                    | γ [0.0005]   B [64]     β [0.01]                             |
-| SRGNN          | step [2]    embedding size [512]                             | γ [0.00005]   B [64]     β [0.01]                            |
-| VisRank        | visual feature [RN_2048]    method [maximum]                 |                                                              |
-| VBPR           |                                                              | id γ [0.001]    id β [0]    visual γ [0.0001]    visual β [0.1] |
-| ACF            | embedding size [128]                                         | γ [0.0001]   B [64]     β [0.1]                              |
-
-
-
-**For the most architectures, PixelNet uses the same hyperparameters as its IDNet, with a few exceptions here. The embedding size refers to the hidden dimension of the user encoder.**
-
-| Method  (PixelNet) | Model Parameters                                             | Training Parameters               |
-| ------------------ | ------------------------------------------------------------ | --------------------------------- |
-| SASRec             | trm layer number [2]    inner size [2]    embedding size [512] | γ [0.0001]   B [64]     β [0.1]   |
-| BERT4Rec           | mask ratio [0.6]    trm layer number [2]    inner size  [1]    embedding size [512] | γ [0.0001]   B [64]     β [0.1]   |
-| LightSANs          | k [3]    trm layer number [1]  embedding size [512]          | γ [0.0001]   B [512]     β [0.1]  |
-| NextItNet          | block number [3]    embedding size [1024]                    | γ [0.0001]   B [64]     β [0.01]  |
-| SRGNN              | step [2]    embedding size [512]                             | γ [0.0001]   B [512]     β [0.01] |
-
-
-
-**In PixelNet, we adopt different learning rate and weight decay between the image encoder and the rest of the model structures. Here are the hyper-parameter for tuning the image encoders.**
-
-| Image Encoder                            | Hyper Parameter       |
-| ---------------------------------------- | --------------------- |
-| RN50, RN50x4, RN50x16, RN50x64, ResNet50 | γ [0.0001]   β [0.01] |
-| ViT, Swin-T, Swin-B, BEiT                | γ [0.0001]   β [0]    |
-
-
-
-
-
-
-
-
-
-# Citation
-
-If our work has been of assistance to your work, please cite our paper as :  
-
-```
+```bibtex
 @article{cheng2023image,
   title={An Image Dataset for Benchmarking Recommender Systems with Raw Pixels},
   author={Cheng, Yu and Pan, Yunzhu and Zhang, Jiaqi and Ni, Yongxin and Sun, Aixin and Yuan, Fajie},
@@ -186,37 +117,8 @@ If our work has been of assistance to your work, please cite our paper as :
   year={2023}
 }
 ```
-# More Resources：
-|MicroLens (A short video recommendation dataset) | https://github.com/westlake-repl/MicroLens |
 
-|Tenrec (A dataset with 10 diverse recommendation tasks) | https://github.com/yuangh-x/2022-NIPS-Tenrec   |
+## 8. License
 
-|NineRec (A dataset suite covering 9 downstream recommendation tasks) | https://github.com/westlake-repl/NineRec   |
-
-# News
-\- **2024/11/18**: We have updated a missing item "i192714" in the item information files.
-
-\- **2024/04/18**: We have added the "description" column to the item information. 
-
-
-**License**
-
-- The **code** in this repository is under the MIT License. Please look at the [LICENSE](LICENSE) file for details.
-- See the `dataset/LICENSE` file for **dataset** license details.
-
-
-
-
-
-
-
-
-#### :bulb: If you have an innovative idea for building a foundation recommendation model but require a large dataset and computational resources, consider joining our lab as an intern or visiting scholar. We can provide access to 100 NVIDIA 80G A100 GPUs and a billion-level dataset of user-image/text interactions.
-
-
-
-
-#### The laboratory is hiring research assistants, interns, doctoral students, and postdoctoral researchers. Please contact the corresponding author for details.
-
-
-#### 实验室招聘科研助理，实习生，博士生和博士后，请联系通讯作者。
+- Repository code: MIT (see `LICENSE`)
+- Dataset terms: see `dataset/LICENSE`
